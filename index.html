@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Months of Us ❤️</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    #relationship-timer {
+      line-height: 1.3;
+    }
+
+    * {
+      box-sizing: border-box;  
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #fff5f7, #fff);
+      color: #2d2d2d;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 20px auto 0;
+      font-size: 1.1rem;
+    }
+
+    .month {
+      margin-top: 60px;
+    }
+
+    .month span {
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      margin-top: 20px;
+      /* position: relative; */
+      max-width: 420px;
+      /* KEY: controls size on laptop */
+      /* margin: 30px auto; */
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease;
+      gap: 10px;
+    }
+
+    .carousel img {
+      flex: 0 0 auto;
+      width: calc(50% - 5px);
+      height: 160px;
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: #2d2d2d;
+      cursor: pointer;
+      opacity: 0.7;
+      z-index: 2;
+    }
+
+    .carousel button:hover {
+      opacity: 1;
+    }
+
+    .carousel .prev {
+      left: 0;
+    }
+
+    .carousel .next {
+      right: 0;
+    }
+
+    /* Letter */
+    .letter {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .letter p {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9999;
+    }
+
+    .lightbox.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+
+    .lightbox span,
+    .lightbox .arrow {
+      position: absolute;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lightbox span {
+      top: 20px;
+      right: 30px;
+    }
+
+    .lightbox .arrow {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox .prev {
+      left: 30px;
+    }
+
+    .lightbox .next {
+      right: 30px;
+    }
+
+    /* Midnight unlock */
+    body.locked {
+      filter: blur(4px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5000;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      opacity: 0.7;
+      animation: floatUp 3s linear infinite;
+    }
+
+    .heart:before,
+    .heart:after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart:before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-300px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .photo-frame {
+      flex: 0 0 100%;
+      /* One slide per view */
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      /* Consistent everywhere */
+      overflow: hidden;
+      border-radius: 12px;
+      background: #f2f2f2;
+      cursor: pointer;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .month-image {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .month-image img {
+      width: 75%;
+      max-width: 520px;
+      /* prevents it from being huge on laptop */
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+
+<body class="locked">
+  <div class="hearts"></div>
+
+  <!-- Hero -->
+  <section class="hero fade">
+    <h1 id="relationship-timer">Loading...</h1>
+    <p style="text-align:center; opacity:0.7; margin-top:10px;">
+      and still counting…
+    </p>
+    <p><em>
+        It’s midnight, and this felt like the right way to begin.
+        <br />
+        <br />
+        You’ve been incredibly patient with me, endlessly supportive, and always there when I needed you — especially
+        when I wasn’t at my best.
+        <br />
+        <br />
+        You’ve shown up when I was unwell, stood by me through my mistakes, and pushed me forward in my career with so
+        much belief and care.
+        <br />
+        <br />
+        This page exists because I wanted you to know how deeply grateful I am for you.
+      </em></p>
+  </section>
+
+  <!-- Timeline -->
+  <section>
+
+    <!-- Month 1 Carousel -->
+    <div class="month fade">
+      <h2>Beginnings 💛</h2>
+      <p><em>These months were about getting to know each other in the simplest ways.
+          We shared little parts of our days — photos of what we were eating, places we were visiting, and moments that
+          didn’t seem big then, but mattered.</em></p>
+      <br /><br />
+      <p><em>A kulcha place started as just a photo and a conversation, and slowly turned into a plan we promised we’d
+          do together someday — and eventually did.
+          We clicked pictures of each other over video calls, shared how close our worlds were, and without realizing
+          it, began building something real, one small moment at a time.</em></p>
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger photo-frame">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+      <!-- <div class="carousel" data-month="1"> -->
+      <!-- <button class="prev">&#10094;</button> -->
+
+      <!-- <div class="carousel-track">
+        
+            <div class="photo-frame lightbox-trigger">
+              <img src="images/month1/photo1.jpeg" alt="Month 1 memory" loading="lazy" />
+            </div>
+        
+            <div class="photo-frame lightbox-trigger">
+              <img src="images/month1/photo2.jpeg" alt="Month 1 memory" loading="lazy" />
+            </div>
+        
+          </div> -->
+      <div class="month-image">
+        <img src="images/month1/p1.jpeg" alt="Month 3 memories" loading="lazy" />
+      </div>
+
+      <!-- <button class="next">&#10095;</button> -->
+    </div>
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Firsts 🎉</h2>
+      <p><em>This month was full of firsts that felt simple but unforgettable.</em></p>
+      <br />
+      <p><em>Our first lunch date together gave us moments we still smile about — especially the dal makhni we both
+          loved.</em></p>
+      <br />
+      <p><em>We clicked photos of each other, keeping little pieces of these days to remember forever.</em></p>
+      <br />
+      <p><em>And then my birthday arrived, and the beautiful message you wrote for me made everything feel even more
+          special.</em></p>
+      <br />
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your
+          thoughtfulness and care.</em></p>
+      <br />
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p>
+
+      <div class="month-image">
+        <img src="images/month1/p3.jpeg" alt="Month 3 memories" loading="lazy" />
+      </div>
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/p1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button>
+      </div> -->
+    </div>
+
+    <div class="month fade">
+      <h2>Awkward 📸</h2>
+      <p><em>This month was about exploring and sharing new experiences together.</em></p>
+      <br />
+      <p><em>We visited a temple and a Gurudwara for the first time, soaking in the quiet, peaceful moments side by
+          side.</em></p>
+      <br />
+      <p><em>And of course, we couldn’t resist clicking random pictures of each other — even though neither of us is
+          great at posing, and many of them ended up hilariously awkward.</em></p>
+      <br />
+      <p><em>Looking back at those photos now makes me smile every time, because they capture the joy, fun, and genuine
+          silliness we share.</em></p>
+      <!-- <br/>  
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p>
+      <br/>
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+      <div class="month-image">
+        <img src="images/month1/p3.jpeg" alt="Month 3 memories" loading="lazy" />
+      </div>
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+    </div>
+    </div>
+
+    <!-- trest -->
+
+    <div class="month fade">
+      <h2>Escape 🌄</h2>
+      <p><em>This month took us away from everything familiar and into the quiet beauty of Dharmkot.</em></p>
+      <br />
+      <p><em>We tried new dishes, shared warm meals, and captured some of our most beautiful moments together through
+          endless photos.</em></p>
+      <br />
+      <p><em>The trip itself wasn’t easy — the weather made it risky, and there were moments of uncertainty — but we
+          chose to take that chance together.</em></p>
+      <br />
+      <p><em>Looking back now, every risk feels worth it, because this journey gave us memories I’ll carry with me
+          forever.
+        </em></p>
+      <!-- <br/>  
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p>
+      <br/>
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+
+      <div class="month-image">
+        <img src="images/month1/p2.jpeg" alt="Month 3 memories" loading="lazy" />
+      </div>
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Playful 🎭</h2>
+      <p><em>This month was filled with laughter and little surprises.</em></p>
+      <br />
+      <p><em>Your office trip brought you to Chandigarh, and I joined you there — turning work days into moments we’ll
+          always remember.
+          We found what we proudly called the best kulcha till date, a title that didn’t last long… but made the moment
+          even more fun.</em></p>
+      <br />
+      <p><em>Between all this, we laughed endlessly, making random videos, doing silly mimicry, and being completely
+          ourselves.</em></p>
+      <br />
+      <p><em>It was one of those months where happiness came easy, and every moment felt light and carefree with you.
+        </em></p>
+      <!-- <br/>  
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p>
+      <br/>
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+        <div class="month-image">
+          <img src="images/month1/p4.jpeg" alt="Month 3 memories" loading="lazy" />
+        </div>
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Festive ✨</h2>
+      <p><em>This month felt warm in the most beautiful way.</em></p>
+      <br />
+      <p><em>Diwali gave us our first house party together — long conversations, laughter, and moments where time just
+          seemed to slow down.</em></p>
+      <br />
+      <p><em>Dressed in traditional clothes, we clicked some of our most beautiful pictures, capturing the glow of the
+          festival and us together.</em></p>
+      <br />
+      <p><em>This month reminded me how special even the simplest celebrations become when I get to share them with you.
+        </em></p>
+      <!-- <br/>  
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p>
+      <br/>
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+        <div class="month-image">
+          <img src="images/month1/p5.jpeg" alt="Month 3 memories" loading="lazy" />
+        </div>
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Unforgettable ✨</h2>
+      <p><em>This month gave us some of our most fun and memorable moments together.</em></p>
+      <br />
+      <p><em>We travelled to Kanpur, where a surprise room upgrade made the trip even more special — from trying Baileys
+          together to laughing our way through moments in the bathtub, every day felt carefree and full of joy.</em></p>
+      <br />
+      <p><em>We also discovered some of the best khasta kachoris, adding yet another food memory to our journey.</em>
+      </p>
+      <br />
+      <p><em>Soon after, we headed to Amritsar — and once again, the title of best kulcha was rewritten.
+        </em></p>
+      <p><em>From the legendary flavours at Kesar Da Dhaba to ending the day with kulfi, every meal and every moment
+          felt richer because we were sharing it together.
+        </em></p>
+      <p><em>This month reminded me how effortlessly fun life feels when I’m travelling, eating, and creating memories
+          with you.
+
+        </em></p>
+      <!-- <br/>  
+      <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p>
+      <br/>
+      <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+        <div class="month-image">
+          <img src="images/month1/p7.jpeg" alt="Month 3 memories" loading="lazy" />
+        </div>
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Blessed 🌸</h2>
+      <p><em>This month marked another beautiful first for us — attending our first wedding together.</em></p>
+      <br />
+      <p><em>We travelled to Haridwar, where everything felt calmer and more meaningful.</em></p>
+      <br />
+      <p><em>Watching the Ganga Aarti side by side was a moment of quiet peace I’ll always remember.</em></p>
+      <br />
+      <p><em>We visited the Mansa Devi temple, sharing prayers, hope, and silence in the most comforting way.
+        </em></p>
+      <p><em>And in between all of this, we enjoyed the little joys — waffles, burgers, and simple meals that somehow
+          tasted better because we were together.
+
+        </em></p>
+      <br />
+      <p><em>This month felt like a gentle reminder that whether it’s celebrations, faith, or everyday moments,
+          everything feels complete when I’m with you.
+
+        </em></p>
+
+      <!-- <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p> -->
+      <!-- <br/> -->
+      <!-- <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+      <div class="month-image">
+        <img src="images/month1/p6.jpeg" alt="Month 3 memories" loading="lazy" />
+      </div>
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+    </div>
+    </div>
+
+    <div class="month fade">
+      <h2>Magic ✨</h2>
+      <p><em>These months were filled with moments that felt truly magical to me.</em></p>
+      <br />
+      <p><em>Our first Christmas fest together was pure joy — buying gifts for each other, wandering through stalls, and
+          watching you light up at every decoration.</em></p>
+      <br />
+      <p><em>I got to see your childlike happiness, and honestly, seeing you that excited made the whole experience even
+          more special for me.</em></p>
+      <br />
+      <p><em>Soon after came another beautiful first — our first concert together.
+        </em></p>
+      <p><em>Standing for so long, waiting patiently, only to witness an incredible performance made it all worth it.
+
+        </em></p>
+      <br />
+      <p><em>Watching you enjoy every song, your little hand movements, the way you felt the music — those moments are
+          etched in my heart forever.
+
+        </em></p>
+      <br />
+      <p><em>These months reminded me how lucky I am to experience such simple yet unforgettable joys with you.
+
+
+        </em></p>
+        <div class="month-image">
+          <img src="images/month1/p8.jpeg" alt="Month 3 memories" loading="lazy" />
+        </div>
+
+      <!-- <p><em>You even gave me that family photo, which I keep by my bed — every time I see it, it reminds me of your thoughtfulness and care.</em></p> -->
+      <!-- <br/> -->
+      <!-- <p><em>These memories reminded me how lucky I am to share my life with you.</em></p> -->
+
+
+      <!-- <div class="carousel" data-month="1">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-track">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo2.jpeg" loading="lazy" class="lightbox-trigger">
+          <img src="images/month1/photo1.jpeg" loading="lazy" class="lightbox-trigger">
+        </div>
+        <button class="next">&#10095;</button> -->
+    </div>
+    </div>
+
+  </section>
+
+  <!-- Letter -->
+  <section class="fade">
+    <div class="letter">
+      <h2>For You ❤️</h2>
+      <br /><br />
+      <p><em>Over these months, you’ve quietly become the person I lean on the most.
+          Whenever I doubt myself — whether it’s about my career, a job change, or whether I’m capable of doing things
+          right — you’re the one who reminds me that I am.</em></p>
+      <br />
+      <br />
+      <p><em>Your constant motivation makes me want to work harder and aim higher, not out of pressure, but because you
+          believe in me even on days I struggle to believe in myself.</em></p>
+
+      <br />
+      <br />
+      <p><em>When I’m caught in conflicts or my head feels clouded, you help me slow down, see things clearly, and make
+          the right decisions in the moment. You bring calm into situations where I usually feel overwhelmed.</em></p>
+
+      <br />
+      <br />
+      <p><em>I know you carry a lot silently. You listen to me even when I’m wrong, and you stay patient even when
+          things aren’t easy for you. That means more to me than I say out loud, and I want you to know that I see it, I
+          appreciate it, and I don’t take it for granted.</em></p>
+    </div>
+  </section>
+
+  <!-- Midnight Ending -->
+  <section class="fade" style="text-align:center;">
+    <h2>One Last Thing…</h2>
+    <br /><br />
+    <p><em>I know I don’t always express my emotions the way I should, and I know I make mistakes more often than I’d
+        like to admit.
+        But I want you to know this clearly — I genuinely love you, and I’m deeply grateful that you continue to choose
+        me with so much patience and understanding.</em></p>
+    <br /><br />
+    <p><em>I also know that lately things haven’t been easy for us. There’s been miscommunication, mismatches, and
+        moments where it all felt heavier than it should. Even then, I want you to know that I still choose you — and I
+        always will.</em></p>
+    <br /><br />
+    <p><em>I know this birthday initially didn't feel as happy or as light as you wanted it to be. But I ensured to make it one of the happeist days of your life. And I want you to never doubt
+        that I am here with you, standing beside you, no matter what.</em></p>
+    <br /><br />
+    <p><em>Happy Birthday ❤️</em></p>
+    <br /><br />
+    <p><em>— From Bubu one to Bubu two ❤️</em></p>
+  </section>
+
+  <footer>Made with ❤️ for you — always.</footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span id="lightbox-close">×</span>
+    <span class="arrow prev">&#10094;</span>
+    <span class="arrow next">&#10095;</span>
+    <img id="lightbox-img" alt="Expanded memory">
+  </div>
+
+  <script>
+    /* ----- Fade-in ----- */
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade').forEach(el => fadeObserver.observe(el));
+
+    /* ----- Carousel per month ----- */
+    document.querySelectorAll('.carousel').forEach(carousel => {
+      const track = carousel.querySelector('.carousel-track');
+      const imgs = carousel.querySelectorAll('img');
+      let index = 0;
+      const prev = carousel.querySelector('.prev');
+      const next = carousel.querySelector('.next');
+      function update() { track.style.transform = `translateX(-${index * 50}%)`; }
+      prev.addEventListener('click', () => { index = (index - 1 + imgs.length) % imgs.length; update(); });
+      next.addEventListener('click', () => { index = (index + 1) % imgs.length; update(); });
+    });
+
+    /* ----- Lightbox per month ----- */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = lightbox.querySelector('.prev');
+    const nextBtn = lightbox.querySelector('.next');
+
+    // Build array of months
+    const months = Array.from(document.querySelectorAll('.month'));
+    let currentMonthPhotos = [];
+    let currentIndex = 0;
+
+    document.querySelectorAll('.carousel img').forEach(img => {
+      img.addEventListener('click', () => {
+        const monthDiv = img.closest('.month');
+        currentMonthPhotos = Array.from(monthDiv.querySelectorAll('img'));
+        currentIndex = currentMonthPhotos.indexOf(img);
+        lightboxImg.src = currentMonthPhotos[currentIndex].src;
+        lightbox.classList.add('visible');
+      });
+    });
+
+    function showNext() { currentIndex = (currentIndex + 1) % currentMonthPhotos.length; lightboxImg.src = currentMonthPhotos[currentIndex].src; }
+    function showPrev() { currentIndex = (currentIndex - 1 + currentMonthPhotos.length - 1) % currentMonthPhotos.length; lightboxImg.src = currentMonthPhotos[currentIndex].src; }
+
+    nextBtn.addEventListener('click', showNext);
+    prevBtn.addEventListener('click', showPrev);
+    closeBtn.addEventListener('click', () => lightbox.classList.remove('visible'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('visible'); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('visible')) return;
+      if (e.key === 'ArrowRight') showNext();
+      else if (e.key === 'ArrowLeft') showPrev();
+      else if (e.key === 'Escape') lightbox.classList.remove('visible');
+    });
+
+    /* ----- Midnight unlock & hearts ----- */
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+      document.querySelector('.hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+    function unlockContent() {
+      document.body.classList.remove('locked');
+      setInterval(createHeart, 200);
+    }
+    const now = new Date();
+    if (now.getHours() >= 0) { unlockContent(); }
+    else { const msUntilMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0) - now; setTimeout(unlockContent, msUntilMidnight); }
+    // Relationship start date (15 May, adjust year if needed)
+    const startDate = new Date(2025, 3, 20); // Month is 0-based (May = 4)
+
+    function updateRelationshipTimer() {
+      const now = new Date();
+      let diff = Math.floor((now - startDate) / 1000);
+
+      if (diff < 0) return;
+
+      const seconds = diff % 60;
+      diff = Math.floor(diff / 60);
+
+      const minutes = diff % 60;
+      diff = Math.floor(diff / 60);
+
+      const hours = diff % 24;
+      diff = Math.floor(diff / 24);
+
+      const months = Math.floor(diff / 30); // approximate month length
+      const days = diff - months * 30;
+
+      const html = `
+      To last<br>
+      ${months} months, ${days} days,<br>
+      ${hours} hours, ${minutes} minutes, ${seconds} seconds<br>
+      of being together ❤️
+    `;
+
+      document.getElementById('relationship-timer').innerHTML = html;
+    }
+
+    updateRelationshipTimer();
+    setInterval(updateRelationshipTimer, 1000);
+
+  </script>
+
+</body>
+
+</html>
