@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>8 Months of Us ❤️</title>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap"
     rel="stylesheet">
 
   <style>
@@ -21,44 +21,121 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(180deg, #fff5f7, #fff);
-      color: #2d2d2d;
-      line-height: 1.6;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(165deg, #ffeef2 0%, #fff5f7 40%, #fef7f9 100%);
+      background-attachment: fixed;
+      color: #5c4a4e;
+      line-height: 1.7;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 218, 224, 0.2) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle dotted sparkle background */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 182, 193, 0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* Cute scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ffb6c1, #ffc0cb, #ffd1dc);
+      border-radius: 0 4px 4px 0;
+      z-index: 9998;
+      transform-origin: left;
+      box-shadow: 0 1px 6px rgba(255, 182, 193, 0.4);
     }
 
     section {
       padding: 80px 20px;
       max-width: 900px;
       margin: auto;
+      position: relative;
+      z-index: 1;
     }
 
     h1,
     h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: #8b6b6f;
+      letter-spacing: 0.02em;
     }
 
     h1 {
       font-size: 3rem;
       text-align: center;
       margin-bottom: 20px;
+      text-shadow: 0 1px 2px rgba(139, 107, 111, 0.08);
     }
 
     h2 {
       font-size: 2rem;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(255, 182, 193, 0.6), rgba(255, 192, 203, 0.3));
+      border-radius: 3px;
     }
 
     p {
       font-size: 1.05rem;
-      opacity: 0.9;
+      opacity: 0.92;
+      color: #6b5357;
     }
 
     .hero {
       text-align: center;
       padding-top: 120px;
+    }
+
+    .hero .timer-wrap {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 28px 44px;
+      border-radius: 28px;
+      box-shadow: 0 8px 32px rgba(235, 200, 205, 0.45);
+      border: 2px solid rgba(255, 228, 232, 0.9);
+      margin-bottom: 24px;
+    }
+
+    .hero .timer-wrap h1 {
+      margin-bottom: 0;
+    }
+
+    .hero .and-still {
+      font-size: 1rem;
+      opacity: 0.75;
+      color: #8b6b6f;
+      margin-top: 8px;
+      font-style: italic;
     }
 
     .hero p {
@@ -69,6 +146,17 @@
 
     .month {
       margin-top: 60px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 24px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 24px rgba(235, 200, 205, 0.4);
+      border: 1px solid rgba(255, 228, 232, 0.8);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .month:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(235, 200, 205, 0.5);
     }
 
     .month span {
@@ -78,13 +166,23 @@
 
     .fade {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .fade.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cute section divider */
+    .section-divider {
+      text-align: center;
+      padding: 24px 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.4em;
+      color: rgba(255, 182, 193, 0.8);
+      user-select: none;
     }
 
     /* Carousel */
@@ -92,10 +190,7 @@
       position: relative;
       overflow: hidden;
       margin-top: 20px;
-      /* position: relative; */
       max-width: 420px;
-      /* KEY: controls size on laptop */
-      /* margin: 30px auto; */
     }
 
     .carousel-track {
@@ -108,7 +203,7 @@
       flex: 0 0 auto;
       width: calc(50% - 5px);
       height: 160px;
-      border-radius: 10px;
+      border-radius: 16px;
       object-fit: cover;
       cursor: pointer;
     }
@@ -120,7 +215,7 @@
       font-size: 2rem;
       background: none;
       border: none;
-      color: #2d2d2d;
+      color: #8b6b6f;
       cursor: pointer;
       opacity: 0.7;
       z-index: 2;
@@ -140,10 +235,11 @@
 
     /* Letter */
     .letter {
-      background: #fff;
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      background: linear-gradient(145deg, #fff 0%, #fffbfc 100%);
+      border-radius: 24px;
+      padding: 44px 48px;
+      box-shadow: 0 8px 32px rgba(235, 200, 205, 0.45);
+      border: 1px solid rgba(255, 228, 232, 0.9);
     }
 
     .letter p {
@@ -156,14 +252,53 @@
       text-align: center;
       padding: 60px 20px;
       font-size: 1rem;
-      opacity: 0.8;
+      opacity: 0.9;
+      color: #8b6b6f;
+    }
+
+    footer::before {
+      content: '♥ ♥ ♥';
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.5em;
+      margin-bottom: 12px;
+      opacity: 0.7;
+    }
+
+    /* Special ending card */
+    .ending-card {
+      background: linear-gradient(160deg, #fff 0%, #fff8f9 50%, #fff0f3 100%);
+      border-radius: 28px;
+      padding: 48px 52px;
+      box-shadow: 0 12px 48px rgba(235, 200, 205, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 228, 232, 0.9);
+      position: relative;
+    }
+
+    .ending-card::before {
+      content: '✨';
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      font-size: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .ending-card::after {
+      content: '✨';
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 1.5rem;
+      opacity: 0.7;
     }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(92, 74, 78, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -181,7 +316,8 @@
     .lightbox img {
       max-width: 90%;
       max-height: 90%;
-      border-radius: 12px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     }
 
     .lightbox span,
@@ -233,10 +369,11 @@
       position: absolute;
       width: 20px;
       height: 20px;
-      background: red;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
       transform: rotate(45deg);
-      opacity: 0.7;
+      opacity: 0.8;
       animation: floatUp 3s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(255, 182, 193, 0.4));
     }
 
     .heart:before,
@@ -245,7 +382,7 @@
       position: absolute;
       width: 20px;
       height: 20px;
-      background: red;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
       border-radius: 50%;
     }
 
@@ -262,9 +399,8 @@
     @keyframes floatUp {
       0% {
         transform: translateY(0) rotate(45deg);
-        opacity: 0.7;
+        opacity: 0.8;
       }
-
       100% {
         transform: translateY(-300px) rotate(45deg);
         opacity: 0;
@@ -273,13 +409,11 @@
 
     .photo-frame {
       flex: 0 0 100%;
-      /* One slide per view */
       width: 100%;
       aspect-ratio: 4 / 5;
-      /* Consistent everywhere */
       overflow: hidden;
-      border-radius: 12px;
-      background: #f2f2f2;
+      border-radius: 16px;
+      background: #faf5f6;
       cursor: pointer;
     }
 
@@ -292,7 +426,7 @@
     }
 
     .month-image {
-      margin-top: 30px;
+      margin-top: 36px;
       display: flex;
       justify-content: center;
     }
@@ -300,23 +434,43 @@
     .month-image img {
       width: 75%;
       max-width: 520px;
-      /* prevents it from being huge on laptop */
-      border-radius: 14px;
+      border-radius: 20px;
       object-fit: cover;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 12px 40px rgba(235, 200, 205, 0.5),
+        0 0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 0 10px rgba(255, 228, 232, 0.6);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .month-image img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 48px rgba(235, 200, 205, 0.55),
+        0 0 0 8px rgba(255, 255, 255, 0.95),
+        0 0 0 10px rgba(255, 182, 193, 0.4);
+    }
+
+    /* Very soft pulse on timer */
+    #relationship-timer {
+      animation: softPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.96; }
     }
   </style>
 </head>
 
 <body class="locked">
+  <div class="scroll-progress" id="scroll-progress"></div>
   <div class="hearts"></div>
 
   <!-- Hero -->
   <section class="hero fade">
-    <h1 id="relationship-timer">Loading...</h1>
-    <p style="text-align:center; opacity:0.7; margin-top:10px;">
-      and still counting…
-    </p>
+    <div class="timer-wrap">
+      <h1 id="relationship-timer">Loading...</h1>
+    </div>
+    <p class="and-still">and still counting…</p>
     <p><em>
         It’s midnight, and this felt like the right way to begin.
         <br />
@@ -332,6 +486,8 @@
         This page exists because I wanted you to know how deeply grateful I am for you.
       </em></p>
   </section>
+
+  <div class="section-divider fade">✦ ♥ ✦</div>
 
   <!-- Timeline -->
   <section>
@@ -660,6 +816,8 @@
 
   </section>
 
+  <div class="section-divider fade">✦ ♥ ✦</div>
+
   <!-- Letter -->
   <section class="fade">
     <div class="letter">
@@ -686,8 +844,11 @@
     </div>
   </section>
 
+  <div class="section-divider fade">✦ ♥ ✦</div>
+
   <!-- Midnight Ending -->
   <section class="fade" style="text-align:center;">
+    <div class="ending-card">
     <h2>One Last Thing…</h2>
     <br /><br />
     <p><em>I know I don’t always express my emotions the way I should, and I know I make mistakes more often than I’d
@@ -699,12 +860,13 @@
         moments where it all felt heavier than it should. Even then, I want you to know that I still choose you — and I
         always will.</em></p>
     <br /><br />
-    <p><em>I know this birthday initially didn't feel as happy or as light as you wanted it to be. But I ensured to make it one of the happeist days of your life. And I want you to never doubt
+    <p><em>I know this birthday initially didn't feel as happy or as light as you wanted it to be. But I ensured to make it one of the happiest days of your life. And I want you to never doubt
         that I am here with you, standing beside you, no matter what.</em></p>
     <br /><br />
     <p><em>Happy Birthday ❤️</em></p>
     <br /><br />
     <p><em>— From Bubu one to Bubu two ❤️</em></p>
+    </div>
   </section>
 
   <footer>Made with ❤️ for you — always.</footer>
@@ -718,6 +880,16 @@
   </div>
 
   <script>
+    /* ----- Scroll progress bar ----- */
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, (scrollTop / scrollHeight) * 100) : 0;
+      progressBar.style.transform = `scaleX(${pct / 100})`;
+    });
+    progressBar.style.transform = 'scaleX(0)';
+
     /* ----- Fade-in ----- */
     const fadeObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
