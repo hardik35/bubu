@@ -807,11 +807,12 @@
       diff = Math.floor(diff / 24);
 
       const months = Math.floor(diff / 30); // approximate month length
+      const days = diff - months * 30;
 
       const html = `
       To last<br>
-      ${months} months, ${hours} hours,<br>
-      ${minutes} minutes, ${seconds} seconds<br>
+      ${months} months, ${days} days,<br>
+      ${hours} hours, ${minutes} minutes, ${seconds} seconds<br>
       of being together ❤️
     `;
 
